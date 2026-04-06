@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltNova Studio — Next Generation Technology, Built Around You</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#08080f;
+  --surface:#0f0f18;
+  --surface2:#181820;
+  --gold:#c9a84c;
+  --gold-light:#e8c76a;
+  --gold-dim:rgba(201,168,76,0.12);
+  --gold-border:rgba(201,168,76,0.25);
+  --text:#f0ebe0;
+  --muted:#6a6050;
+  --accent:#c9a84c;
+  --font-display:"Playfair Display",serif;
+  --font-mono:"Space Mono",monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--text);font-family:var(--font-mono);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:rgba(8,8,15,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--gold-border);}
+.nav-logo{font-family:var(--font-display);font-size:22px;font-weight:900;color:var(--text);text-decoration:none;letter-spacing:0.02em;}
+.nav-logo span{color:var(--gold);font-style:italic;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:var(--gold);color:var(--black);font-size:11px;font-weight:700;padding:10px 22px;text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:background 0.2s;}
+.nav-cta:hover{background:var(--gold-light);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;cursor:pointer;}
+.hamburger span{width:22px;height:1.5px;background:var(--gold);display:block;}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--black);z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:28px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--text);text-decoration:none;}
+.mobile-menu a:hover,.mobile-menu a:active{color:var(--gold);}
+.mobile-menu .m-cta{background:var(--gold);color:var(--black);font-family:var(--font-mono);font-size:13px;font-weight:700;padding:14px 40px;letter-spacing:0.1em;text-transform:uppercase;margin-top:8px;}
+.menu-close{position:absolute;top:22px;right:28px;background:none;border:none;font-size:28px;color:var(--gold);cursor:pointer;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:120px 80px 80px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(201,168,76,0.06) 0%,transparent 70%);pointer-events:none;}
+.hero-tag{font-size:11px;color:var(--gold);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:12px;}
+.hero-tag::before{content:"";width:32px;height:1px;background:var(--gold);}
+.hero-title{font-family:var(--font-display);font-size:clamp(48px,7vw,96px);font-weight:900;line-height:1.0;letter-spacing:-0.02em;margin-bottom:28px;max-width:800px;}
+.hero-title .gold{color:var(--gold);}
+.hero-title .typed-wrap{display:inline;}
+#hero-typed{color:var(--gold);}
+#hero-cursor{color:var(--gold);font-weight:300;}
+.hero-sub{font-size:13px;color:var(--muted);line-height:1.9;max-width:500px;margin-bottom:48px;letter-spacing:0.02em;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:64px;}
+.btn-primary{background:var(--gold);color:var(--black);font-size:11px;font-weight:700;padding:16px 36px;text-decoration:none;letter-spacing:0.12em;text-transform:uppercase;transition:background 0.2s;display:inline-block;}
+.btn-primary:hover{background:var(--gold-light);}
+.btn-secondary{border:1px solid var(--gold-border);color:var(--muted);font-size:11px;padding:15px 32px;text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.2s;display:inline-block;}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);}
+.hero-stats{display:flex;gap:48px;padding-top:48px;border-top:1px solid var(--gold-border);flex-wrap:wrap;}
+.hstat-num{font-family:var(--font-display);font-size:36px;font-weight:900;color:var(--gold);line-height:1;}
+.hstat-label{font-size:10px;color:var(--muted);margin-top:6px;letter-spacing:0.1em;text-transform:uppercase;}
+
+/* MARQUEE */
+.marquee{background:var(--gold);padding:12px 0;overflow:hidden;}
+.marquee-inner{display:flex;white-space:nowrap;animation:scroll 25s linear infinite;}
+.marquee-inner span{font-size:11px;color:var(--black);letter-spacing:0.15em;text-transform:uppercase;padding:0 28px;font-weight:700;}
+.marquee-inner span::after{content:" ✦ ";}
+@keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* SECTIONS */
+section{padding:90px 80px;}
+.stag{font-size:10px;color:var(--gold);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:12px;}
+.stitle{font-family:var(--font-display);font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin-bottom:16px;}
+.stitle em{color:var(--gold);font-style:italic;}
+.ssub{font-size:12px;color:var(--muted);line-height:1.9;max-width:480px;}
+
+/* SERVICES */
+#services{background:var(--surface);}
+.svc-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:20px;}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--gold-border);}
+.svc-card{background:var(--black);padding:40px 32px;transition:background 0.3s;}
+.svc-card:hover{background:var(--surface2);}
+.svc-n{font-size:10px;color:var(--gold);letter-spacing:0.15em;margin-bottom:20px;}
+.svc-icon{font-size:28px;margin-bottom:18px;}
+.svc-name{font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:12px;letter-spacing:-0.01em;}
+.svc-desc{font-size:11px;color:var(--muted);line-height:1.9;}
+.svc-price{margin-top:20px;padding-top:16px;border-top:1px solid var(--gold-border);font-size:11px;color:var(--gold);}
+
+/* PORTFOLIO */
+#portfolio{background:var(--black);}
+.port-intro{margin-bottom:48px;}
+.port-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.port-card{background:var(--surface);border:1px solid var(--gold-border);overflow:hidden;transition:border-color 0.3s;}
+.port-card:hover{border-color:var(--gold);}
+.port-wide{grid-column:span 2;}
+.port-img{height:240px;position:relative;overflow:hidden;background:var(--surface2);display:flex;align-items:center;justify-content:center;}
+.port-wide .port-img{height:280px;}
+.port-img-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0.2;}
+.port-img-inner{position:relative;z-index:2;text-align:center;padding:24px;}
+.port-badge{font-size:10px;padding:4px 14px;letter-spacing:0.12em;text-transform:uppercase;display:inline-block;margin-bottom:12px;border:1px solid var(--gold-border);color:var(--gold);background:var(--gold-dim);}
+.port-badge.ai{color:#a78bfa;background:rgba(124,92,252,0.15);border-color:rgba(124,92,252,0.3);}
+.port-name{font-family:var(--font-display);font-size:clamp(20px,3vw,34px);font-weight:900;color:#fff;margin-bottom:8px;}
+.port-type{font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:18px;}
+.port-link{background:var(--gold);color:var(--black);font-size:10px;font-weight:700;padding:10px 24px;text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;display:inline-block;transition:background 0.2s;}
+.port-link:hover{background:var(--gold-light);}
+.port-link.soon{background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border);}
+.port-foot{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid var(--gold-border);}
+.port-foot-name{font-family:var(--font-display);font-size:14px;font-weight:700;margin-bottom:3px;}
+.port-foot-sub{font-size:10px;color:var(--muted);}
+.port-tag{font-size:10px;background:var(--gold-dim);color:var(--gold);padding:4px 12px;border:1px solid var(--gold-border);letter-spacing:0.08em;text-transform:uppercase;}
+
+/* ABOUT */
+#about{background:var(--surface);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-photo-wrap{position:relative;}
+.about-photo-border{border:1px solid var(--gold-border);display:inline-block;position:relative;}
+.about-photo-border::after{content:"";position:absolute;top:12px;left:12px;right:-12px;bottom:-12px;border:1px solid var(--gold-border);z-index:-1;}
+.about-photo{width:100%;max-width:380px;display:block;}
+.about-badge{position:absolute;bottom:-16px;right:-16px;background:var(--gold);color:var(--black);font-size:9px;font-weight:700;padding:12px 16px;letter-spacing:0.1em;text-transform:uppercase;text-align:center;line-height:1.6;}
+.about-name{font-family:var(--font-display);font-size:36px;font-weight:900;letter-spacing:-0.02em;margin:14px 0 4px;}
+.about-role{font-size:10px;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:28px;}
+.about-text p{font-size:12px;color:var(--muted);line-height:2.0;margin-bottom:14px;}
+.about-text strong{color:var(--text);font-weight:700;}
+.about-values{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;}
+.about-val{font-size:10px;color:var(--gold);border:1px solid var(--gold-border);padding:6px 14px;letter-spacing:0.1em;text-transform:uppercase;background:var(--gold-dim);}
+.about-quote{font-family:var(--font-display);font-size:18px;font-style:italic;color:var(--gold);margin-top:28px;padding-top:24px;border-top:1px solid var(--gold-border);line-height:1.4;}
+
+/* PRICING */
+#pricing{background:var(--black);}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--gold-border);margin-top:48px;}
+.price-card{background:var(--surface);padding:44px 36px;position:relative;}
+.price-card.hot{background:var(--surface2);border:1px solid var(--gold);margin:-1px;z-index:1;position:relative;}
+.price-hot-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--black);font-size:9px;font-weight:700;padding:5px 16px;letter-spacing:0.15em;text-transform:uppercase;white-space:nowrap;}
+.price-tier{font-size:10px;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:20px;}
+.price-val{font-family:var(--font-display);font-size:52px;font-weight:900;letter-spacing:-0.03em;line-height:1;color:var(--gold);}
+.price-val span{font-size:20px;color:var(--muted);font-weight:400;font-family:var(--font-mono);}
+.price-period{font-size:11px;color:var(--muted);margin-top:6px;margin-bottom:32px;}
+.price-list{list-style:none;margin-bottom:36px;}
+.price-list li{font-size:11px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--gold-border);display:flex;gap:10px;}
+.price-list li::before{content:"→";color:var(--gold);flex-shrink:0;}
+.price-list li.yes{color:var(--text);}
+.btn-plan{width:100%;padding:14px;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;text-align:center;display:block;text-decoration:none;}
+.btn-plan.ghost{background:transparent;border:1px solid var(--gold-border);color:var(--muted);}
+.btn-plan.ghost:hover{border-color:var(--gold);color:var(--gold);}
+.btn-plan.fill{background:var(--gold);color:var(--black);border:none;}
+.btn-plan.fill:hover{background:var(--gold-light);}
+.smm-block{margin-top:56px;padding-top:48px;border-top:1px solid var(--gold-border);}
+.smm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--gold-border);margin-top:32px;}
+.smm-card{background:var(--surface);padding:36px 28px;position:relative;}
+.smm-card.hot{background:var(--surface2);border:1px solid var(--gold);margin:-1px;z-index:1;}
+
+/* CONTACT */
+#contact{background:var(--surface);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.contact-left h2{font-family:var(--font-display);font-size:clamp(28px,4vw,48px);font-weight:900;line-height:1.1;letter-spacing:-0.02em;margin:12px 0 16px;}
+.contact-left h2 em{color:var(--gold);font-style:italic;}
+.contact-left p{font-size:12px;color:var(--muted);line-height:1.9;margin-bottom:28px;}
+.process li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--gold-border);font-size:12px;color:var(--muted);line-height:1.7;}
+.process li:last-child{border-bottom:none;}
+.process li span{color:var(--gold);flex-shrink:0;font-weight:700;}
+.process{list-style:none;margin-bottom:28px;}
+.contact-direct-label{font-size:10px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:12px;}
+.email-box{display:flex;align-items:center;gap:12px;background:var(--gold-dim);border:1px solid var(--gold-border);padding:14px 16px;margin-bottom:10px;}
+.email-text{font-size:13px;color:var(--gold);}
+.wa-box{display:flex;align-items:center;gap:10px;background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.3);padding:14px 16px;cursor:pointer;width:100%;border:none;text-align:left;}
+.wa-box:focus{outline:none;}
+.wa-text{font-size:12px;color:#25D366;font-weight:700;}
+.contact-form-box{background:var(--black);border:1px solid var(--gold-border);padding:40px;}
+.form-title{font-family:var(--font-display);font-size:22px;font-weight:700;margin-bottom:24px;letter-spacing:-0.01em;}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.fl{font-size:9px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;}
+.fi,.fs{background:var(--surface);border:1px solid var(--gold-border);color:var(--text);font-family:var(--font-mono);font-size:12px;padding:12px 14px;outline:none;transition:border-color 0.2s;width:100%;}
+.fi::placeholder{color:var(--muted);}
+.fi:focus,.fs:focus{border-color:var(--gold);}
+.fs option{background:var(--black);}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.btn-send{background:var(--gold);color:var(--black);font-family:var(--font-mono);font-size:11px;font-weight:700;padding:16px;border:none;cursor:pointer;width:100%;letter-spacing:0.1em;text-transform:uppercase;transition:background 0.2s;margin-top:8px;}
+.btn-send:hover{background:var(--gold-light);}
+.form-ok{display:none;background:var(--gold-dim);border:1px solid var(--gold-border);color:var(--gold);padding:14px;font-size:11px;text-align:center;margin-top:8px;letter-spacing:0.05em;}
+
+/* FOOTER */
+footer{background:var(--black);border-top:1px solid var(--gold-border);padding:60px 80px 32px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px;padding-bottom:36px;border-bottom:1px solid var(--gold-border);}
+.footer-logo{font-family:var(--font-display);font-size:20px;font-weight:900;color:var(--text);margin-bottom:14px;}
+.footer-logo span{color:var(--gold);font-style:italic;}
+.footer-desc{font-size:11px;color:var(--muted);line-height:1.9;}
+.fh{font-size:10px;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:14px;font-weight:700;}
+.fl-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.fl-list a{font-size:11px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.fl-list a:hover{color:var(--gold);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.18);}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:24px;right:20px;z-index:9998;display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+.wa-nums{display:none;flex-direction:column;gap:8px;}
+.wa-num{display:flex;align-items:center;gap:10px;background:#111;border:1px solid #25D366;color:#fff;text-decoration:none;padding:12px 16px;font-family:var(--font-mono);font-size:11px;white-space:nowrap;border-radius:4px;box-shadow:0 4px 16px rgba(0,0,0,0.6);}
+.wa-dot{width:8px;height:8px;background:#25D366;border-radius:50%;flex-shrink:0;}
+.wa-btn{width:56px;height:56px;border-radius:50%;background:#25D366;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.45);flex-shrink:0;}
+
+/* WA MODAL */
+.wa-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;padding:20px;}
+.wa-modal-box{background:var(--surface);border:1px solid var(--gold-border);padding:32px;max-width:320px;width:100%;}
+.wa-modal-title{font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px;text-align:center;}
+.wa-modal-nums{display:flex;flex-direction:column;gap:12px;}
+.wa-modal-num{display:flex;align-items:center;gap:12px;background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.3);padding:14px 16px;text-decoration:none;}
+.wa-modal-num-text{font-size:13px;color:#25D366;}
+.wa-modal-close{width:100%;margin-top:16px;padding:10px;background:transparent;border:1px solid var(--gold-border);color:var(--muted);font-family:var(--font-mono);font-size:11px;cursor:pointer;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--gold);}
+
+/* MOBILE */
+@media(max-width:768px){
+  html,body{width:100%;max-width:100vw;overflow-x:hidden;}
+  nav{padding:14px 20px;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  #hero{padding:100px 20px 56px;min-height:100svh;}
+  .hero-title{font-size:36px;}
+  .hero-btns{flex-direction:column;}
+  .btn-primary,.btn-secondary{text-align:center;padding:14px 20px;}
+  .hero-stats{gap:20px;}
+  .hstat-num{font-size:28px;}
+  section{padding:60px 20px;}
+  .svc-header{flex-direction:column;align-items:flex-start;}
+  .svc-grid{grid-template-columns:1fr;gap:2px;}
+  .port-grid{grid-template-columns:1fr !important;}
+  .port-wide{grid-column:span 1 !important;}
+  .port-img{height:200px !important;}
+  .about-grid{grid-template-columns:1fr;gap:48px;}
+  .about-photo{max-width:100%;width:100%;}
+  .about-photo-border{width:100%;}
+  .about-badge{bottom:-12px;right:-8px;font-size:8px;padding:10px 12px;}
+  .price-grid{grid-template-columns:1fr;gap:2px;}
+  .price-card.hot{margin:0;}
+  .smm-grid{grid-template-columns:1fr;gap:2px;}
+  .smm-card.hot{margin:0;}
+  .contact-grid{grid-template-columns:1fr;gap:40px;}
+  .contact-form-box{padding:24px 18px;}
+  .fr{grid-template-columns:1fr;}
+  footer{padding:48px 20px 28px;}
+  .footer-grid{grid-template-columns:1fr;gap:28px;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+}
+
+/* BOOKING MODAL (fixed - standard form) */
+.modal-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  z-index:10000;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  overflow-y:auto;
+}
+.modal-container{
+  background:var(--surface);
+  border:1px solid var(--gold-border);
+  border-radius:16px;
+  max-width:600px;
+  width:100%;
+  max-height:90vh;
+  overflow-y:auto;
+  position:relative;
+  padding:32px 28px;
+}
+.modal-close{
+  position:absolute;
+  top:16px;
+  right:20px;
+  background:none;
+  border:none;
+  color:var(--muted);
+  font-size:24px;
+  cursor:pointer;
+  transition:color 0.2s;
+}
+.modal-close:hover{color:var(--gold);}
+.modal-container h2{
+  font-family:var(--font-display);
+  font-size:24px;
+  font-weight:900;
+  color:var(--gold);
+  margin-bottom:8px;
+}
+.modal-container .sub{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:24px;
+  border-bottom:1px solid var(--gold-border);
+  padding-bottom:12px;
+}
+.modal-container label{
+  display:block;
+  font-size:10px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.modal-container input, .modal-container select, .modal-container textarea{
+  width:100%;
+  background:var(--black);
+  border:1px solid var(--gold-border);
+  color:var(--text);
+  font-family:var(--font-mono);
+  font-size:13px;
+  padding:12px 14px;
+  border-radius:8px;
+  outline:none;
+}
+.modal-container input:focus, .modal-container select:focus, .modal-container textarea:focus{
+  border-color:var(--gold);
+}
+.modal-form-group{margin-bottom:20px;}
+.time-slots{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:8px;
+}
+.time-slot{
+  background:var(--black);
+  border:1px solid var(--gold-border);
+  border-radius:8px;
+  padding:10px;
+  text-align:center;
+  font-size:12px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.time-slot.selected{
+  background:var(--gold);
+  color:var(--black);
+  border-color:var(--gold);
+  font-weight:700;
+}
+.modal-submit{
+  width:100%;
+  background:var(--gold);
+  color:var(--black);
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:16px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:12px;
+}
+.modal-submit:hover{background:var(--gold-light);}
+</style>
+<!-- SEO META TAGS -->
+<meta name="description" content="VoltNova Studio — Next generation web development agency in Lagos, Nigeria. We build custom websites, mobile apps, e-commerce stores and AI-powered tools. Delivered in 3 days. Built around you.">
+<meta name="keywords" content="web developer Lagos, website design Nigeria, AI website builder Lagos, mobile app developer Nigeria, e-commerce store Nigeria, web design Lagos, digital agency Lagos, affordable website Lagos, VoltNova Studio">
+<meta name="author" content="VoltNova Studio">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#c9a84c">
+<link rel="canonical" href="https://voltnovastudio.netlify.app">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://voltnovastudio.netlify.app">
+<meta property="og:title" content="VoltNova Studio — Next Generation Technology, Built Around You">
+<meta property="og:description" content="Custom websites, apps, e-commerce and AI tools. Built in Lagos. Delivered in 3 days. Starting from ₦150,000.">
+<meta property="og:image" content="https://voltnovastudio.netlify.app/og-image.jpg">
+<meta property="og:locale" content="en_NG">
+<meta property="og:site_name" content="VoltNova Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VoltNova Studio — Next Generation Technology">
+<meta name="twitter:description" content="Custom websites, apps, e-commerce and AI tools. Built in Lagos. Delivered in 3 days.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' fill='%2308080f' rx='4'/><path d='M22 4L11 19H17.5L13 32L25 17H18.5L22 4Z' fill='%23c9a84c'/></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' fill='%2308080f' rx='4'/><path d='M22 4L11 19H17.5L13 32L25 17H18.5L22 4Z' fill='%23c9a84c'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://voltnovademos.netlify.app">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "VoltNova Studio",
+  "description": "Next generation web development agency in Lagos, Nigeria. Custom websites, mobile apps, e-commerce stores and AI-powered tools.",
+  "url": "https://voltnovastudio.netlify.app",
+  "email": "voltnovastudio@gmail.com",
+  "telephone": "+2349010226547",
+  "address": {"@type": "PostalAddress","addressLocality": "Lagos","addressCountry": "NG"},
+  "geo": {"@type": "GeoCoordinates","latitude": "6.5244","longitude": "3.3792"},
+  "openingHours": "Mo-Fr 08:00-18:00",
+  "priceRange": "₦₦",
+  "serviceArea": {"@type": "Place","name": "Worldwide"},
+  "hasOfferCatalog": {"@type": "OfferCatalog","name": "Digital Services","itemListElement": [
+    {"@type": "Offer","itemOffered": {"@type": "Service","name": "Custom Website Development"}},
+    {"@type": "Offer","itemOffered": {"@type": "Service","name": "Mobile App Development"}},
+    {"@type": "Offer","itemOffered": {"@type": "Service","name": "E-Commerce Store"}},
+    {"@type": "Offer","itemOffered": {"@type": "Service","name": "AI-Powered Tools"}},
+    {"@type": "Offer","itemOffered": {"@type": "Service","name": "Social Media Management"}}
+  ]},
+  "sameAs": ["https://voltnovastudio.netlify.app"]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">VoltNova <span>Studio</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta book-trigger" style="margin-right:8px;background:transparent;border:1px solid var(--gold-border);color:var(--gold);">Book Session</a>
+  <a href="#contact" class="nav-cta">Start a Project</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="menu-close" id="menuClose">✕</button>
+  <a href="#services" class="mob-link">Services</a>
+  <a href="#portfolio" class="mob-link">Work</a>
+  <a href="#about" class="mob-link">About</a>
+  <a href="#pricing" class="mob-link">Pricing</a>
+  <a href="#contact" class="mob-link">Contact</a>
+  <a href="#" class="mob-link book-trigger">Book a Free Session</a>
+  <a href="#contact" class="mob-link m-cta">Start a Project</a>
+</div>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">Next Generation Digital Studio — Lagos, Nigeria</div>
+  <h1 class="hero-title">We Build<br><span id="hero-typed"></span><span id="hero-cursor" style="animation:blink 1s step-end infinite;">|</span></h1>
+  <p class="hero-sub">Custom apps, websites, e-commerce stores and AI-powered tools — built around you. Delivered in days, not months. Customer satisfaction is our promise.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">Start Your Project →</a>
+    <a href="#" class="btn-secondary book-trigger">Book a Free Session</a>
+  </div>
+  <div class="hero-stats" id="heroStats">
+    <div><div class="hstat-num"><span class="counter" data-target="3" data-prefix="" data-suffix="days">0days</span></div><div class="hstat-label">Avg Delivery</div></div>
+    <div><div class="hstat-num"><span class="counter" data-target="150" data-prefix="₦" data-suffix="k+">₦0k+</span></div><div class="hstat-label">Projects From</div></div>
+    <div><div class="hstat-num"><span class="counter" data-target="10" data-prefix="" data-suffix="x">0x</span></div><div class="hstat-label">Faster</div></div>
+    <div><div class="hstat-num"><span class="counter" data-target="100" data-prefix="" data-suffix="%">0%</span></div><div class="hstat-label">Satisfaction</div></div>
+  </div>
+</section>
+
+<div class="marquee"><div class="marquee-inner"><span>Custom Apps</span><span>Websites</span><span>E-Commerce</span><span>AI Tools</span><span>Social Media</span><span>Booking Systems</span><span>Next Generation</span><span>Built Around You</span><span>Delivered On Time</span><span>Custom Apps</span><span>Websites</span><span>E-Commerce</span><span>AI Tools</span><span>Social Media</span><span>Booking Systems</span><span>Next Generation</span><span>Built Around You</span><span>Delivered On Time</span></div></div>
+
+<section id="services">
+  <div class="svc-header reveal"><div><div class="stag">/ What We Build</div><h2 class="stitle">Every Digital Tool<br>Your Business <em>Needs</em></h2></div><p class="ssub">AI-powered development. World-class quality. Delivered at unprecedented speed.</p></div>
+  <div class="svc-grid">
+    <div class="svc-card reveal"><div class="svc-n">01</div><div class="svc-icon">🌐</div><div class="svc-name">Custom Websites</div><p class="svc-desc">Stunning, high-converting websites built mobile-first. From landing pages to full multi-page sites — fast, beautiful and fully yours.</p><div class="svc-price">From ₦150,000 — 1-5 days</div></div>
+    <div class="svc-card reveal"><div class="svc-n">02</div><div class="svc-icon">📱</div><div class="svc-name">Mobile Apps & Portals</div><p class="svc-desc">Custom web apps, booking systems, customer portals and dashboards. Built with AI, delivered in days not months.</p><div class="svc-price">From ₦450,000 — 4-7 days</div></div>
+    <div class="svc-card reveal"><div class="svc-n">03</div><div class="svc-icon">🛍️</div><div class="svc-name">E-Commerce Stores</div><p class="svc-desc">Full online stores with product listings, cart, checkout and payment integration. Ready to sell from day one.</p><div class="svc-price">From ₦350,000 — 3-6 days</div></div>
+    <div class="svc-card reveal"><div class="svc-n">04</div><div class="svc-icon">🤖</div><div class="svc-name">AI-Powered Tools</div><p class="svc-desc">Chatbots, lead qualifiers, recommendation engines and AI assistants embedded into your website or app.</p><div class="svc-price">From ₦600,000 — 5-8 days</div></div>
+    <div class="svc-card reveal"><div class="svc-n">05</div><div class="svc-icon">📲</div><div class="svc-name">Social Media Management</div><p class="svc-desc">We create, schedule and manage your Instagram, Facebook and TikTok content using AI every month.</p><div class="svc-price">From ₦75,000/month</div></div>
+    <div class="svc-card reveal"><div class="svc-n">06</div><div class="svc-icon">🔧</div><div class="svc-name">Maintenance & Growth</div><p class="svc-desc">Ongoing support, updates and performance optimization. Keep your digital product fresh and growing.</p><div class="svc-price">From ₦50,000/month</div></div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="port-intro reveal"><div class="stag">/ Our Work</div><h2 class="stitle">Built & <em>Delivered</em></h2><p class="ssub" style="margin-top:10px;">Real projects. Live demos. Click to experience them.</p></div>
+  <div class="port-grid">
+    <div class="port-card port-wide reveal"><div class="port-img"><div class="port-img-bg" style="background-image:url('https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=900&q=80');"></div><div class="port-img-inner"><div class="port-badge ai">⚡ Live AI Demo</div><div class="port-name">AI Social Media Manager</div><div class="port-type">Select your business → AI generates a 30-day content plan</div><a href="https://voltnovademos.netlify.app/smm" class="port-link">Try Live Demo →</a></div></div><div class="port-foot"><div><div class="port-foot-name">AI Social Media Management</div><div class="port-foot-sub">Interactive AI Demo · 30-Day Content Plans · All Niches</div></div><div class="port-tag" style="color:#a78bfa;background:rgba(124,92,252,0.1);border-color:rgba(124,92,252,0.3);">AI Powered</div></div></div>
+    <div class="port-card port-wide reveal"><div class="port-img"><div class="port-img-bg" style="background-image:url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=900&q=80');"></div><div class="port-img-inner"><div class="port-badge">✦ Live Demo</div><div class="port-name">BrightSmile Dental</div><div class="port-type">Healthcare · Booking System · HIPAA Compliant</div><a href="https://voltnovademos.netlify.app/dental" class="port-link">View Live Demo →</a></div></div><div class="port-foot"><div><div class="port-foot-name">BrightSmile Dental — Houston, TX</div><div class="port-foot-sub">Healthcare · Booking · HIPAA</div></div><div class="port-tag">Live Demo</div></div></div>
+    <div class="port-card reveal"><div class="port-img" style="height:200px;"><div class="port-img-bg" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80');"></div><div class="port-img-inner"><div class="port-name" style="font-size:20px;">Ember Kitchen</div><div class="port-type">Nigerian · Pan-African · International</div><a href="https://voltnovademos.netlify.app/restaurant" class="port-link">View Demo →</a></div></div><div class="port-foot"><div><div class="port-foot-name">Ember Kitchen</div><div class="port-foot-sub">Restaurant · Menu · Reservations</div></div><div class="port-tag">Demo</div></div></div>
+    <div class="port-card reveal"><div class="port-img" style="height:200px;"><div class="port-img-bg" style="background-image:url('https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80');"></div><div class="port-img-inner"><div class="port-name" style="font-size:20px;">NOVA Fashion</div><div class="port-type">African · Luxury · Streetwear</div><a href="https://voltnovademos.netlify.app/fashion" class="port-link">View Demo →</a></div></div><div class="port-foot"><div><div class="port-foot-name">NOVA Fashion Store</div><div class="port-foot-sub">E-Commerce · Fashion · Accessories</div></div><div class="port-tag">Demo</div></div></div>
+    <div class="port-card reveal"><div class="port-img" style="height:200px;"><div class="port-img-bg" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80');"></div><div class="port-img-inner"><div class="port-name" style="font-size:20px;">Prime Realty</div><div class="port-type">Real Estate Agency</div><a href="https://voltnovademos.netlify.app/realestate" class="port-link">View Demo →</a></div></div><div class="port-foot"><div><div class="port-foot-name">Prime Realty</div><div class="port-foot-sub">Real Estate · Listings · Leads</div></div><div class="port-tag">Demo</div></div></div>
+    <div class="port-card reveal"><div class="port-img" style="height:200px;"><div class="port-img-bg" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80');"></div><div class="port-img-inner"><div class="port-name" style="font-size:20px;">IronPeak Fitness</div><div class="port-type">Premium Gym</div><a href="https://voltnovademos.netlify.app/gym" class="port-link">View Demo →</a></div></div><div class="port-foot"><div><div class="port-foot-name">IronPeak Fitness</div><div class="port-foot-sub">Gym · Classes · Membership</div></div><div class="port-tag">Demo</div></div></div>
+    <div class="port-card reveal"><div class="port-img" style="height:200px;"><div class="port-img-bg" style="background-image:url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80');"></div><div class="port-img-inner"><div class="port-name" style="font-size:20px;">Crown & Blade</div><div class="port-type">Barbershop & Salon</div><a href="https://voltnovademos.netlify.app/salon" class="port-link">View Demo →</a></div></div><div class="port-foot"><div><div class="port-foot-name">Crown & Blade</div><div class="port-foot-sub">Barbershop · Salon · Booking</div></div><div class="port-tag">Demo</div></div></div>
+    <div class="port-card reveal"><div class="port-img" style="height:200px;"><div class="port-img-bg" style="background-image:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=80');"></div><div class="port-img-inner"><div class="port-name" style="font-size:20px;">Grand Lumière</div><div class="port-type">5-Star Luxury Hotel</div><a href="https://voltnovademos.netlify.app/hotel" class="port-link">View Demo →</a></div></div><div class="port-foot"><div><div class="port-foot-name">Grand Lumière Hotel</div><div class="port-foot-sub">Hotel · Rooms · Booking</div></div><div class="port-tag">Demo</div></div></div>
+    <div class="port-card reveal"><div class="port-img" style="height:200px;"><div class="port-img-bg" style="background-image:url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80');"></div><div class="port-img-inner"><div class="port-name" style="font-size:20px;">Okafor & Partners</div><div class="port-type">Premier Law Firm</div><a href="https://voltnovademos.netlify.app/lawfirm" class="port-link">View Demo →</a></div></div><div class="port-foot"><div><div class="port-foot-name">Okafor & Partners</div><div class="port-foot-sub">Law Firm · Consultation</div></div><div class="port-tag">Demo</div></div></div>
+    <div class="port-card reveal"><div class="port-img" style="height:200px;"><div class="port-img-bg" style="background-image:url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80');"></div><div class="port-img-inner"><div class="port-name" style="font-size:20px;">Greenfield Academy</div><div class="port-type">Premier School</div><a href="https://voltnovademos.netlify.app/school" class="port-link">View Demo →</a></div></div><div class="port-foot"><div><div class="port-foot-name">Greenfield Academy</div><div class="port-foot-sub">School · Admissions</div></div><div class="port-tag">Demo</div></div></div>
+    <div class="port-card reveal"><div class="port-img" style="height:200px;"><div class="port-img-bg" style="background-image:url('https://images.unsplash.com/photo-1438232992991-995b671e4b8a?w=600&q=80');"></div><div class="port-img-inner"><div class="port-name" style="font-size:20px;">Covenant Grace</div><div class="port-type">Modern Church Website</div><a href="https://voltnovademos.netlify.app/church" class="port-link">View Demo →</a></div></div><div class="port-foot"><div><div class="port-foot-name">Covenant Grace Church</div><div class="port-foot-sub">Church · Ministries · Sermons</div></div><div class="port-tag">Demo</div></div></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-photo-wrap reveal"><div class="about-photo-border"><img src="data:image/jpeg;base64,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" alt="Psalmseen - Founder VoltNova Studio" class="about-photo"></div><div class="about-badge">Founder &<br>Chief Builder</div></div>
+    <div class="reveal"><div class="stag">/ The Human Behind The Machine</div><div class="about-name">Psalmseen</div><div class="about-role">Founder — VoltNova Studio</div><div class="about-text"><p>Not a developer. Not an agency. <strong>A new breed.</strong></p><p>My journey started in the world of numbers, systems and high-stakes decisions — a B.Sc in Computer Science & Mathematics, sharpened inside one of Nigeria's most respected financial institutions.</p><p>Then AI changed everything. One person with the right tools can now build what entire teams used to take months to deliver. I did not hesitate. <strong>I learned. I built. I delivered.</strong></p><p>VoltNova Studio was born from four values I refuse to compromise: <strong>Customer Satisfaction. Integrity. Speed. Future Focus.</strong></p></div><div class="about-values"><span class="about-val">Customer Satisfaction</span><span class="about-val">Integrity</span><span class="about-val">Speed</span><span class="about-val">Future Focused</span></div><div class="about-quote">"Your success is our business. Literally."</div></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="reveal"><div class="stag">/ Investment</div><h2 class="stitle">Clear, Honest <em>Pricing</em></h2><p class="ssub" style="margin-top:10px;">No hidden fees. One flat price. Fast delivery.</p></div>
+  <div class="price-grid">
+    <div class="price-card reveal"><div class="price-tier">Starter</div><div class="price-val"><span>₦</span>150,000</div><div class="price-period">One-time payment</div><ul class="price-list"><li class="yes">Landing Page (up to 5 sections)</li><li class="yes">Mobile responsive design</li><li class="yes">Contact form</li><li class="yes">Delivered in 1-2 days</li><li>Booking system</li><li>E-Commerce</li></ul><a href="#contact" class="btn-plan ghost">Get Started →</a></div>
+    <div class="price-card hot reveal"><div class="price-hot-badge">Most Popular</div><div class="price-tier">Professional</div><div class="price-val"><span>₦</span>350,000</div><div class="price-period">One-time payment</div><ul class="price-list"><li class="yes">Full multi-page website</li><li class="yes">Booking system</li><li class="yes">Payment integration</li><li class="yes">Mobile optimized</li><li class="yes">Delivered in 3-5 days</li><li class="yes">14 days free support</li></ul><a href="#contact" class="btn-plan fill">Start This Project →</a></div>
+    <div class="price-card reveal"><div class="price-tier">Premium</div><div class="price-val"><span>₦</span>600,000</div><div class="price-period">One-time + optional retainer</div><ul class="price-list"><li class="yes">Custom web app or e-commerce</li><li class="yes">User accounts & dashboard</li><li class="yes">AI-powered features</li><li class="yes">Full CMS & admin panel</li><li class="yes">Delivered in 5-8 days</li><li class="yes">30 days free support</li></ul><a href="#contact" class="btn-plan ghost">Let's Talk →</a></div>
+  </div>
+  <div class="smm-block reveal"><div style="text-align:center;margin-bottom:28px;"><div class="stag" style="display:flex;justify-content:center;">/ Social Media Management</div><h3 style="font-family:var(--font-display);font-size:clamp(22px,3vw,36px);font-weight:900;letter-spacing:-0.02em;margin-top:8px;">Monthly Retainer <em style="color:var(--gold);font-style:italic;">Packages</em></h3></div>
+  <div class="smm-grid">
+    <div class="smm-card reveal"><div class="price-tier">Starter</div><div class="price-val"><span>₦</span>75,000</div><div class="price-period">per month</div><ul class="price-list"><li class="yes">12 posts per month</li><li class="yes">1 platform</li><li class="yes">AI-generated graphics</li><li class="yes">Captions & hashtags</li><li>Monthly report</li></ul><a href="#contact" class="btn-plan ghost">Get Started →</a></div>
+    <div class="smm-card hot reveal"><div class="price-hot-badge">Most Popular</div><div class="price-tier">Growth</div><div class="price-val"><span>₦</span>150,000</div><div class="price-period">per month</div><ul class="price-list"><li class="yes">20 posts per month</li><li class="yes">2 platforms (IG + FB)</li><li class="yes">AI graphics + Reels</li><li class="yes">Content strategy</li><li class="yes">Monthly report</li></ul><a href="#contact" class="btn-plan fill">Start Growing →</a></div>
+    <div class="smm-card reveal"><div class="price-tier">Elite</div><div class="price-val"><span>₦</span>300,000</div><div class="price-period">per month</div><ul class="price-list"><li class="yes">30 posts per month</li><li class="yes">All platforms</li><li class="yes">Full content creation</li><li class="yes">Community management</li><li class="yes">Weekly analytics</li></ul><a href="#contact" class="btn-plan ghost">Go Elite →</a></div>
+  </div></div>
+</section>
+
+<div style="background:var(--gold);padding:36px 80px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;"><div><div style="font-family:var(--font-display);font-size:clamp(20px,3vw,32px);font-weight:900;color:var(--black);letter-spacing:-0.02em;margin-bottom:6px;">Ready to Get Started?</div><div style="font-family:var(--font-mono);font-size:12px;color:rgba(0,0,0,0.6);letter-spacing:0.05em;">Book a free session — consultation, demo or mockup. No commitment required.</div></div><a href="#" class="book-trigger" style="background:var(--black);color:var(--gold);font-family:var(--font-mono);font-size:11px;font-weight:700;padding:16px 36px;text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.2s;white-space:nowrap;flex-shrink:0;">Book a Free Session →</a></div>
+
+<section id="contact">
+  <div class="contact-grid">
+    <div class="reveal"><div class="stag">/ Start a Project</div><h2 class="contact-left h2" style="font-family:var(--font-display);font-size:clamp(28px,4vw,48px);font-weight:900;line-height:1.1;letter-spacing:-0.02em;margin:12px 0 16px;">Let's Build <em>The Future</em> Together.</h2><p class="contact-left p" style="font-size:12px;color:var(--muted);line-height:1.9;margin-bottom:28px;">Tell us what you need. We deliver on time, every time — built around your vision.</p><ul class="process"><li><span>01</span>Fill the form — no tech-speak needed.</li><li><span>02</span>We jump on a quick call to align on scope.</li><li><span>03</span>We build and deliver a live preview in days.</li><li><span>04</span>You review, we refine. You go live.</li></ul><div class="contact-direct-label">Contact Us Directly</div><a class="email-box" id="emailLink" href="#" style="text-decoration:none;display:flex;align-items:center;gap:12px;"><span>✉️</span><span class="email-text" id="emailDisplay"></span></a><button class="wa-box" onclick="document.getElementById('waModal').style.display='flex'"><svg viewBox="0 0 24 24" fill="#25D366" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.849L0 24l6.335-1.506A11.933 11.933 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.366l-.358-.213-3.76.894.952-3.655-.234-.376A9.818 9.818 0 1112 21.818z"/></svg><span class="wa-text">Chat on WhatsApp</span></button></div>
+    <div class="contact-form-box reveal"><div class="form-title">Send Project Brief</div><form action="https://formspree.io/f/mojkzazq" method="POST"><input type="hidden" name="_subject" value="New Project Brief - VoltNova Studio"><div class="fr"><div class="fg"><label class="fl">Your Name</label><input type="text" name="name" class="fi" placeholder="John Doe" required></div><div class="fg"><label class="fl">Your Email</label><input type="email" name="email" class="fi" placeholder="you@email.com" required></div></div><div class="fg"><label class="fl">Service Needed</label><select name="service" class="fs"><option>Custom Website</option><option>Mobile App / Portal</option><option>E-Commerce Store</option><option>AI-Powered Tool</option><option>Social Media Management</option><option>Full Digital Package</option></select></div><div class="fg"><label class="fl">Budget</label><select name="budget" class="fs"><option>₦150,000 - ₦350,000</option><option>₦350,000 - ₦600,000</option><option>₦600,000+</option><option>Social Media ₦75,000/month</option><option>Social Media ₦150,000/month</option><option>Social Media ₦300,000/month</option></select></div><div class="fg"><label class="fl">Tell Us About Your Project</label><input type="text" name="message" class="fi" placeholder="What do you need built? Who is it for?" required></div><button type="submit" class="btn-send">Send Project Brief →</button><div class="form-ok" id="formOk">✦ Message sent! We will reply within 24 hours.</div></form></div>
+  </div>
+</section>
+
+<footer><div class="footer-grid"><div><div class="footer-logo">VoltNova <span>Studio</span></div><p class="footer-desc">Next generation digital studio. Custom apps, websites, e-commerce and AI tools — built around you, delivered on time. Lagos to the world.</p></div><div><div class="fh">Services</div><ul class="fl-list"><li><a href="#services">Custom Websites</a></li><li><a href="#services">Mobile Apps</a></li><li><a href="#services">E-Commerce</a></li><li><a href="#services">AI Tools</a></li><li><a href="#services">Social Media</a></li></ul></div><div><div class="fh">Company</div><ul class="fl-list"><li><a href="#about">About Us</a></li><li><a href="#portfolio">Our Work</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#contact">Contact</a></li><li><a href="#contact">Start a Project</a></li></ul></div></div><div class="footer-bottom"><div class="footer-copy">© 2025 VoltNova Studio. All rights reserved.</div><div class="footer-copy" id="footerEmail"></div></div></footer>
+
+<!-- WA FLOAT -->
+<div class="wa-float"><div class="wa-nums" id="waNums"><a href="https://wa.me/2349010226547" target="_blank" class="wa-num"><span class="wa-dot"></span>+234 901 022 6547</a><a href="https://wa.me/2348168528859" target="_blank" class="wa-num"><span class="wa-dot"></span>+234 816 852 8859</a></div><button class="wa-btn" onclick="var n=document.getElementById('waNums');n.style.display=n.style.display==='flex'?'none':'flex';"><svg viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.849L0 24l6.335-1.506A11.933 11.933 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.366l-.358-.213-3.76.894.952-3.655-.234-.376A9.818 9.818 0 1112 21.818z"/></svg></button></div>
+
+<div class="wa-modal" id="waModal"><div class="wa-modal-box"><div class="wa-modal-title">Choose a number to chat with</div><div class="wa-modal-nums"><a href="https://wa.me/2349010226547" target="_blank" class="wa-modal-num"><svg viewBox="0 0 24 24" fill="#25D366" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.849L0 24l6.335-1.506A11.933 11.933 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.366l-.358-.213-3.76.894.952-3.655-.234-.376A9.818 9.818 0 1112 21.818z"/></svg><span class="wa-modal-num-text">+234 901 022 6547</span></a><a href="https://wa.me/2348168528859" target="_blank" class="wa-modal-num"><svg viewBox="0 0 24 24" fill="#25D366" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.849L0 24l6.335-1.506A11.933 11.933 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.366l-.358-.213-3.76.894.952-3.655-.234-.376A9.818 9.818 0 1112 21.818z"/></svg><span class="wa-modal-num-text">+234 816 852 8859</span></a></div><button class="wa-modal-close" onclick="document.getElementById('waModal').style.display='none'">Close</button></div></div>
+
+<!-- BOOKING MODAL (FIXED - STANDARD FORM) -->
+<div id="bookingModal" class="modal-overlay">
+  <div class="modal-container">
+    <button class="modal-close" onclick="closeBookingModal()">✕</button>
+    <h2>Book a Free Session</h2>
+    <div class="sub">15‑minute consultation • No commitment • We'll call or video chat</div>
+    <form name="booking" method="POST" action="/#booking-success" netlify-honeypot="bot-field" data-netlify="true" id="bookingFormModal">
+      <input type="hidden" name="form-name" value="booking">
+      <p style="display:none;"><label>Don't fill this: <input name="bot-field"></label></p>
+      <div class="modal-form-group"><label>Full name *</label><input type="text" name="name" required></div>
+      <div class="modal-form-group"><label>Email address *</label><input type="email" name="email" required></div>
+      <div class="modal-form-group"><label>Phone number (WhatsApp preferred) *</label><input type="tel" name="phone" required></div>
+      <div class="modal-form-group"><label>Select date *</label><input type="date" name="date" id="modalDatePicker" required></div>
+      <div class="modal-form-group"><label>Select time (Lagos time) *</label><div class="time-slots" id="modalTimeSlots"></div><input type="hidden" name="time" id="modalSelectedTime" required></div>
+      <div class="modal-form-group"><label>What would you like to discuss? (optional)</label><textarea name="message" rows="3"></textarea></div>
+      <button type="submit" class="modal-submit">Request Booking →</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// Mobile menu
+document.getElementById('hamburger').addEventListener('click',function(){document.getElementById('mobileMenu').classList.add('open');});
+document.getElementById('menuClose').addEventListener('click',function(){document.getElementById('mobileMenu').classList.remove('open');});
+document.querySelectorAll('.mob-link').forEach(function(l){l.addEventListener('click',function(){document.getElementById('mobileMenu').classList.remove('open');});});
+
+// Email display
+window.addEventListener('DOMContentLoaded',function(){
+  var e='voltnovastudio'+'@'+'gmail.com';
+  var el=document.getElementById('emailDisplay');if(el)el.textContent=e;
+  var fe=document.getElementById('footerEmail');if(fe)fe.textContent=e;
+  var lnk=document.getElementById('emailLink');if(lnk)lnk.href='mailto:'+e;
+});
+
+// Typewriter
+(function(){
+  var phrases=['The Future.','On Time.','Around You.','For You.'];
+  var colors=['#c9a84c','#6a6050','#6a6050','#c9a84c'];
+  var el=document.getElementById('hero-typed');
+  if(!el)return;
+  var pi=0,ci=0,del=false;
+  function type(){
+    var p=phrases[pi];
+    if(!del){el.textContent=p.substring(0,ci+1);el.style.color=colors[pi];ci++;
+      if(ci===p.length){del=true;setTimeout(type,1800);return;}
+      setTimeout(type,90);
+    } else {
+      el.textContent=p.substring(0,ci-1);ci--;
+      if(ci===0){del=false;pi=(pi+1)%phrases.length;setTimeout(type,400);return;}
+      setTimeout(type,50);
+    }
+  }
+  setTimeout(type,800);
+})();
+
+// Counter
+function animCounter(el){
+  var t=parseInt(el.getAttribute('data-target'));
+  var pre=el.getAttribute('data-prefix')||'';
+  var suf=el.getAttribute('data-suffix')||'';
+  var dur=1800,st=null;
+  function step(ts){
+    if(!st)st=ts;
+    var prog=Math.min((ts-st)/dur,1);
+    var ease=1-Math.pow(1-prog,3);
+    el.textContent=pre+Math.floor(ease*t)+suf;
+    if(prog<1)requestAnimationFrame(step);
+    else el.textContent=pre+t+suf;
+  }
+  requestAnimationFrame(step);
+}
+var statsDone=false;
+var sObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting&&!statsDone){
+      statsDone=true;
+      document.querySelectorAll('.counter').forEach(function(c){animCounter(c);});
+      sObs.disconnect();
+    }
+  });
+},{threshold:0.3});
+var se=document.getElementById('heroStats');
+if(se)sObs.observe(se);
+
+// Reveal
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+
+// Booking Modal Logic (standard form submission, no AJAX)
+const modal = document.getElementById('bookingModal');
+const modalDatePicker = document.getElementById('modalDatePicker');
+const modalTimeSlotsDiv = document.getElementById('modalTimeSlots');
+const modalSelectedTime = document.getElementById('modalSelectedTime');
+let currentSelectedSlot = null;
+
+// Set min/max dates
+const todayModal = new Date().toISOString().split('T')[0];
+modalDatePicker.setAttribute('min', todayModal);
+const maxDateModal = new Date();
+maxDateModal.setDate(maxDateModal.getDate() + 30);
+modalDatePicker.setAttribute('max', maxDateModal.toISOString().split('T')[0]);
+
+// Generate time slots (9:00-17:00, 30-min intervals)
+const allSlotsModal = [];
+for (let hour = 9; hour <= 17; hour++) {
+  for (let min = 0; min < 60; min += 30) {
+    if (hour === 17 && min === 30) continue;
+    const hh = hour.toString().padStart(2,'0');
+    const mm = min.toString().padStart(2,'0');
+    allSlotsModal.push(`${hh}:${mm}`);
+  }
+}
+function renderTimeSlotsModal() {
+  modalTimeSlotsDiv.innerHTML = '';
+  allSlotsModal.forEach(slot => {
+    const btn = document.createElement('div');
+    btn.className = 'time-slot';
+    btn.textContent = slot;
+    btn.addEventListener('click', () => {
+      if (currentSelectedSlot) currentSelectedSlot.classList.remove('selected');
+      btn.classList.add('selected');
+      currentSelectedSlot = btn;
+      modalSelectedTime.value = slot;
+    });
+    modalTimeSlotsDiv.appendChild(btn);
+  });
+}
+renderTimeSlotsModal();
+
+function openBookingModal() { modal.style.display = 'flex'; }
+function closeBookingModal() { modal.style.display = 'none'; }
+document.querySelectorAll('.book-trigger').forEach(btn => btn.addEventListener('click', (e) => { e.preventDefault(); openBookingModal(); }));
+
+// Validate time selection before submitting
+const bookingForm = document.getElementById('bookingFormModal');
+bookingForm.addEventListener('submit', (e) => {
+  if (!modalSelectedTime.value) {
+    e.preventDefault();
+    alert('Please select a time slot.');
+  }
+});
+
+// Show success message after redirect (hash #booking-success)
+if (window.location.hash === '#booking-success') {
+  window.addEventListener('DOMContentLoaded', () => {
+    alert('✓ Booking request sent! We will confirm within 24 hours.');
+    window.location.hash = '';
+  });
+}
+</script>
+</body>
+</html>
